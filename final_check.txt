@@ -1,0 +1,1575 @@
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== index.html =====   & type "index.html"   & echo.   & echo.) 
+===== index.html ===== 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgePhish - Security Testing Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .command-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #2d3748;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .command-box code {
+            flex-grow: 1;
+            margin-right: 1rem;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .steps {
+            margin-bottom: 3rem;
+        }
+
+        .steps h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .step-card p {
+            color: #718096;
+        }
+
+        .requirements {
+            margin-bottom: 3rem;
+        }
+
+        .requirements h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .requirement {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .requirement strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .manual {
+            text-align: center;
+        }
+
+        .manual h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .manual p {
+            color: #718096;
+            margin-bottom: 1.5rem;
+        }
+
+        .manual-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .manual-link {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .manual-link:hover {
+            background: #cbd5e0;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .command-box {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <h1>ForgePhish</h1>
+            </div>
+            <p class="tagline">Enterprise Security Testing Platform</p>
+        </header>
+
+        <main class="main-content">
+            <section class="hero">
+                <h2>One-Command Installation</h2>
+                <p>Get your ForgePhish instance running in minutes with our automated installer</p>
+                
+                <div class="command-box">
+                    <code id="installCommand">curl -sSL https://installationforge.netlify.app/install_mongodb.sh | bash</code>
+                    <button class="copy-btn" onclick="copyCommand()">Copy</button>
+                </div>
+                
+                <button class="cta-button" onclick="runInstallation()">
+                    🚀 Run Automated Installation
+                </button>
+            </section>
+
+            <section class="steps">
+                <h3>Installation Process</h3>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>MongoDB Installation</h4>
+                        <p>Automated setup of MongoDB 7.0 database</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Database Schema</h4>
+                        <p>Configure exploit_forge database with collections</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Node.js Environment</h4>
+                        <p>Install Node.js 18 LTS and dependencies</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h4>Authentication Setup</h4>
+                        <p>Configure admin user with 2FA security</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <h4>ForgePhish Download</h4>
+                        <p>Secure download and decryption</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">6</div>
+                        <h4>Server Startup</h4>
+                        <p>Launch and verify ForgePhish services</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="requirements">
+                <h3>System Requirements</h3>
+                <div class="requirements-grid">
+                    <div class="requirement">
+                        <strong>Operating Systems</strong>
+                        <p>Ubuntu 20.04+, macOS 10.15+, Windows 10/11 (WSL2)</p>
+                    </div>
+                    <div class="requirement">
+                        <strong>Memory</strong>
+                        <p>Minimum 4GB RAM (8GB recommended)</p>
+                    </div>
+                    <div class="requirement">
+                        <strong>Storage</strong>
+                        <p>2GB free disk space</p>
+                    </div>
+                    <div class="requirement">
+                        <strong>Network</strong>
+                        <p>Internet connection for installation</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="manual">
+                <h3>Manual Installation</h3>
+                <p>Prefer manual setup? Download individual components:</p>
+                <div class="manual-links">
+                    <a href="scripts/setup_exploit_forge.sh" class="manual-link">Database Setup</a>
+                    <a href="scripts/install_nodejs.sh" class="manual-link">Node.js Installer</a>
+                    <a href="scripts/setup_auth.sh" class="manual-link">Auth Config</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>ForgePhish &copy; 2024 | Security Testing Platform</p>
+            <p class="disclaimer">Use responsibly and only on systems you own or have permission to test.</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyCommand() {
+            const command = document.getElementById('installCommand');
+            navigator.clipboard.writeText(command.textContent).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+
+        function runInstallation() {
+            const command = document.getElementById('installCommand').textContent;
+            alert(`Run this command in your terminal:\n\n${command}\n\nWe recommend using Git Bash on Windows or terminal on Linux/macOS.`);
+        }
+    </script>
+</body>
+</html> 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== install_mongodb.sh =====   & type "install_mongodb.sh"   & echo.   & echo.) 
+===== install_mongodb.sh ===== 
+#!/bin/bash
+
+# install_mongodb.sh: Install MongoDB 7.0 - Netlify Hosting Version
+# Usage: curl -sSL https://installationforge.netlify.app/install_mongodb.sh | bash
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="install_mongodb.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug) DEBUG=1; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Create installation directory
+mkdir -p "$INSTALL_DIR"
+cd "$INSTALL_DIR"
+log "Installation directory: $INSTALL_DIR"
+log "Script source: $SCRIPT_BASE_URL"
+
+# Universal script downloader
+download_script() {
+    local script_name="$1"
+    local url="$SCRIPT_BASE_URL/scripts/$script_name"
+    
+    log "Downloading next script: $script_name"
+    
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL -o "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    else
+        log "ERROR: Neither curl nor wget available"
+        exit 1
+    fi
+    
+    chmod +x "$script_name"
+    log "✓ Downloaded and made executable: $script_name"
+}
+
+# Verify script integrity
+verify_script() {
+    local script_name="$1"
+    if [ ! -s "$script_name" ]; then
+        log "ERROR: Downloaded script is empty: $script_name"
+        exit 1
+    fi
+    if ! head -n 1 "$script_name" | grep -q "bash"; then
+        log "ERROR: Downloaded file doesn't appear to be a bash script: $script_name"
+        exit 1
+    fi
+}
+
+# Chain to next script
+chain_to_script() {
+    local next_script="$1"
+    local args="${2:-}"
+    
+    download_script "$next_script"
+    verify_script "$next_script"
+    
+    log "Chaining to $next_script..."
+    log "=== TRANSITIONING TO $next_script ==="
+    
+    # Execute the next script with same arguments and environment
+    exec "./$next_script" --base-url="$SCRIPT_BASE_URL" ${args}
+}
+
+# Detect OS
+OS=$(uname -s)
+case "$OS" in
+    Linux*) OS_TYPE="Linux"; PKG_MANAGER=$(command -v apt >/dev/null && echo "apt" || echo "unknown") ;;
+    Darwin*) OS_TYPE="macOS"; PKG_MANAGER="brew" ;;
+    CYGWIN*|MINGW32*|MSYS*|MINGW*) OS_TYPE="Windows"; PKG_MANAGER="winget" ;;
+    *) log "ERROR: Unsupported OS: $OS"; exit 1 ;;
+esac
+log "Detected OS: $OS_TYPE, Package Manager: $PKG_MANAGER"
+
+# Check prerequisites
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep curl
+[ "$OS_TYPE" = "Windows" ] && check_dep winget
+[ "$OS_TYPE" = "macOS" ] && check_dep brew
+[ "$OS_TYPE" = "Linux" ] && [ "$PKG_MANAGER" = "apt" ] || { log "ERROR: Only apt-based Linux supported"; exit 1; }
+
+# Install MongoDB
+install_mongodb() {
+    if command -v mongod >/dev/null 2>&1; then
+        log "MongoDB already installed"
+        return
+    fi
+    log "Installing MongoDB 7.0..."
+    if [ "$OS_TYPE" = "Linux" ]; then
+        sudo apt update
+        sudo apt install -y gnupg curl
+        curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-7.0.gpg
+        echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+        sudo apt update
+        sudo apt install -y mongodb-org
+        sudo systemctl start mongod
+        sudo systemctl enable mongod
+    elif [ "$OS_TYPE" = "macOS" ]; then
+        brew tap mongodb/brew
+        brew install mongodb-community@7.0
+        brew services start mongodb/brew/mongodb-community@7.0
+    elif [ "$OS_TYPE" = "Windows" ]; then
+        winget install -e --id MongoDB.Server
+        log "MongoDB installed. Ensure it's running (check Services app)."
+    fi
+    # Verify installation
+    if command -v mongod >/dev/null 2>&1; then
+        log "MongoDB installed successfully"
+    else
+        log "ERROR: MongoDB installation failed"
+        exit 1
+    fi
+}
+
+# Test MongoDB
+test_mongodb() {
+    log "Testing MongoDB connection..."
+    if mongo --port 27017 --eval 'db.runCommand({ ping: 1 })' >/dev/null 2>&1; then
+        log "MongoDB is running"
+    else
+        log "ERROR: MongoDB not running"
+        exit 1
+    fi
+}
+
+main() {
+    log "=== Starting ForgePhish Installation ==="
+    log "Script Source: $SCRIPT_BASE_URL"
+    
+    install_mongodb
+    test_mongodb
+    
+    log "✓ MongoDB phase completed successfully"
+    
+    # Chain to next script - this REPLACES the current process
+    chain_to_script "setup_exploit_forge.sh" "--debug=$DEBUG"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== encrypt-token.js =====   & type "encrypt-token.js"   & echo.   & echo.) 
+===== encrypt-token.js ===== 
+const crypto = require('crypto');
+
+// Run this once to encrypt your GitHub token
+// Usage: node encrypt-token.js YOUR_ENCRYPTION_KEY YOUR_GITHUB_PAT
+
+const ENCRYPTION_KEY = process.argv[2];
+const GITHUB_PAT = process.argv[3];
+
+if (!ENCRYPTION_KEY || !GITHUB_PAT) {
+    console.error('Usage: node encrypt-token.js <ENCRYPTION_KEY> <GITHUB_PAT>');
+    console.error('\nExample:');
+    console.error('node encrypt-token.js a1b2c3d4e5f6... github_pat_xxxxxxx');
+    console.error('\nGet ENCRYPTION_KEY from the .env file generated during user setup');
+    process.exit(1);
+}
+
+const keyBuffer = Buffer.from(ENCRYPTION_KEY, 'hex');
+const iv = crypto.randomBytes(16);
+const cipher = crypto.createCipheriv('aes-256-gcm', keyBuffer, iv);
+
+let encrypted = cipher.update(GITHUB_PAT, 'utf8', 'hex');
+encrypted += cipher.final('hex');
+const tag = cipher.getAuthTag();
+
+const result = Buffer.concat([iv, tag, Buffer.from(encrypted, 'hex')]).toString('hex');
+console.log('\n=== ENCRYPTED GITHUB TOKEN ===');
+console.log(result);
+console.log('\n=== ADD THIS TO NETLIFY ===');
+console.log('1. Go to Netlify dashboard → Site settings → Environment variables');
+console.log('2. Add variable: ENCRYPTED_GH_TOKEN = ' + result);
+console.log('3. Redeploy your site\n'); 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== package-lock.json =====   & type "package-lock.json"   & echo.   & echo.) 
+===== package-lock.json ===== 
+{
+  "name": "forgephish-installer",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "forgephish-installer",
+      "version": "1.0.0",
+      "dependencies": {
+        "speakeasy": "^2.0.0"
+      }
+    },
+    "node_modules/base32.js": {
+      "version": "0.0.1",
+      "resolved": "https://registry.npmjs.org/base32.js/-/base32.js-0.0.1.tgz",
+      "integrity": "sha512-EGHIRiegFa62/SsA1J+Xs2tIzludPdzM064N9wjbiEgHnGnJ1V0WEpA4pEwCYT5nDvZk3ubf0shqaCS7k6xeUQ=="
+    },
+    "node_modules/speakeasy": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/speakeasy/-/speakeasy-2.0.0.tgz",
+      "integrity": "sha512-lW2A2s5LKi8rwu77ewisuUOtlCydF/hmQSOJjpTqTj1gZLkNgTaYnyvfxy2WBr4T/h+9c4g8HIITfj83OkFQFw==",
+      "dependencies": {
+        "base32.js": "0.0.1"
+      },
+      "engines": {
+        "node": ">= 0.10.0"
+      }
+    }
+  }
+}
+ 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== package.json =====   & type "package.json"   & echo.   & echo.) 
+===== package.json ===== 
+{
+  "name": "forgephish-installer",
+  "version": "1.0.0",
+  "dependencies": {
+    "speakeasy": "^2.0.0"
+  }
+} 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== scripts\download_forgephish.sh =====   & type "scripts\download_forgephish.sh"   & echo.   & echo.) 
+===== scripts\download_forgephish.sh ===== 
+#!/bin/bash
+
+# download_forgephish.sh: Validate OTP and clone private repo
+# This script is downloaded and executed by setup_auth.sh
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="download_forgephish.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug=*) DEBUG=${1#*=}; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Navigate to installation directory
+cd "$INSTALL_DIR"
+log "Working directory: $(pwd)"
+
+# Universal script downloader
+download_script() {
+    local script_name="$1"
+    local url="$SCRIPT_BASE_URL/scripts/$script_name"
+    
+    log "Downloading next script: $script_name"
+    
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL -o "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    else
+        log "ERROR: Neither curl nor wget available"
+        exit 1
+    fi
+    
+    chmod +x "$script_name"
+    log "✓ Downloaded and made executable: $script_name"
+}
+
+# Verify script integrity
+verify_script() {
+    local script_name="$1"
+    if [ ! -s "$script_name" ]; then
+        log "ERROR: Downloaded script is empty: $script_name"
+        exit 1
+    fi
+    if ! head -n 1 "$script_name" | grep -q "bash"; then
+        log "ERROR: Downloaded file doesn't appear to be a bash script: $script_name"
+        exit 1
+    fi
+}
+
+# Chain to next script
+chain_to_script() {
+    local next_script="$1"
+    local args="${2:-}"
+    
+    download_script "$next_script"
+    verify_script "$next_script"
+    
+    log "Chaining to $next_script..."
+    log "=== TRANSITIONING TO $next_script ==="
+    
+    # Execute the next script with same arguments and environment
+    exec "./$next_script" --base-url="$SCRIPT_BASE_URL" ${args}
+}
+
+# Check prerequisites
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep curl
+check_dep git
+
+# Validate OTP with Netlify Function
+validate_otp() {
+    log "Validating OTP with Netlify Function..."
+    read -p "Enter OTP from your Google Authenticator app: " OTP_TOKEN
+    
+    # Netlify Functions URL
+    VALIDATION_URL="https://installationforge.netlify.app/.netlify/functions/validate-otp"
+    
+    RESPONSE=$(curl -s -X POST "$VALIDATION_URL" \
+        -H "Content-Type: application/json" \
+        -d "{\"token\": \"$OTP_TOKEN\"}")
+    
+    if echo "$RESPONSE" | grep -q '"valid": true'; then
+        log "✓ OTP validated successfully"
+        
+        # Extract the GitHub PAT from response
+        GITHUB_PAT=$(echo "$RESPONSE" | grep -o '"github_token":"[^"]*' | cut -d'"' -f4)
+        
+        if [ -n "$GITHUB_PAT" ]; then
+            export GITHUB_PAT
+            log "GitHub token received successfully"
+        else
+            log "ERROR: No GitHub token received from server"
+            exit 1
+        fi
+    else
+        log "ERROR: OTP validation failed"
+        exit 1
+    fi
+}
+
+# Clone the private repository
+clone_repo() {
+    log "Cloning ForgePhish private repository..."
+    
+    # Your private GitHub repo
+    GITHUB_REPO_OWNER="exploit-forge"
+    GITHUB_REPO_NAME="forgephishsimauth"
+    
+    # Use the GitHub PAT for authentication
+    REPO_URL="https://$GITHUB_PAT@github.com/$GITHUB_REPO_OWNER/$GITHUB_REPO_NAME.git"
+    
+    log "Cloning from: https://github.com/$GITHUB_REPO_OWNER/$GITHUB_REPO_NAME.git"
+    
+    if git clone "$REPO_URL" .; then
+        log "✓ Private repository cloned successfully"
+        
+        # Remove the PAT from environment for security
+        unset GITHUB_PAT
+        
+        # Verify the clone
+        if [ -d ".git" ] && [ -f "package.json" ]; then
+            log "✓ Repository verified - package.json found"
+        else
+            log "WARNING: Repository might be incomplete"
+        fi
+    else
+        log "ERROR: Failed to clone private repository"
+        log "This usually means:"
+        log "1. The GitHub token is invalid or expired"
+        log "2. You don't have access to the repository"
+        log "3. The repository URL is incorrect"
+        exit 1
+    fi
+}
+
+main() {
+    log "=== Starting Private Repository Download ==="
+    
+    validate_otp
+    clone_repo
+    
+    log "✓ Private repository download completed successfully"
+    
+    # Chain to final script
+    chain_to_script "start_forgephish.sh" "--debug=$DEBUG"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== scripts\install_nodejs.sh =====   & type "scripts\install_nodejs.sh"   & echo.   & echo.) 
+===== scripts\install_nodejs.sh ===== 
+#!/bin/bash
+
+# install_nodejs.sh: Install Node.js 18 LTS - Remote Chaining Version
+# This script is downloaded and executed by setup_exploit_forge.sh
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="install_nodejs.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug=*) DEBUG=${1#*=}; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Navigate to installation directory
+cd "$INSTALL_DIR"
+log "Working directory: $(pwd)"
+
+# Universal script downloader
+download_script() {
+    local script_name="$1"
+    local url="$SCRIPT_BASE_URL/scripts/$script_name"
+    
+    log "Downloading next script: $script_name"
+    
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL -o "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    else
+        log "ERROR: Neither curl nor wget available"
+        exit 1
+    fi
+    
+    chmod +x "$script_name"
+    log "✓ Downloaded and made executable: $script_name"
+}
+
+# Verify script integrity
+verify_script() {
+    local script_name="$1"
+    if [ ! -s "$script_name" ]; then
+        log "ERROR: Downloaded script is empty: $script_name"
+        exit 1
+    fi
+    if ! head -n 1 "$script_name" | grep -q "bash"; then
+        log "ERROR: Downloaded file doesn't appear to be a bash script: $script_name"
+        exit 1
+    fi
+}
+
+# Chain to next script
+chain_to_script() {
+    local next_script="$1"
+    local args="${2:-}"
+    
+    download_script "$next_script"
+    verify_script "$next_script"
+    
+    log "Chaining to $next_script..."
+    log "=== TRANSITIONING TO $next_script ==="
+    
+    # Execute the next script with same arguments and environment
+    exec "./$next_script" --base-url="$SCRIPT_BASE_URL" ${args}
+}
+
+# Detect OS (your existing code)
+OS=$(uname -s)
+case "$OS" in
+    Linux*) OS_TYPE="Linux"; PKG_MANAGER=$(command -v apt >/dev/null && echo "apt" || echo "unknown") ;;
+    Darwin*) OS_TYPE="macOS"; PKG_MANAGER="brew" ;;
+    CYGWIN*|MINGW32*|MSYS*|MINGW*) OS_TYPE="Windows"; PKG_MANAGER="winget" ;;
+    *) log "ERROR: Unsupported OS: $OS"; exit 1 ;;
+esac
+log "Detected OS: $OS_TYPE, Package Manager: $PKG_MANAGER"
+
+# Check prerequisites (your existing code)
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep curl
+[ "$OS_TYPE" = "Windows" ] && check_dep winget
+[ "$OS_TYPE" = "macOS" ] && check_dep brew
+[ "$OS_TYPE" = "Linux" ] && [ "$PKG_MANAGER" = "apt" ] || { log "ERROR: Only apt-based Linux supported"; exit 1; }
+
+# Install Node.js (your existing function - keep as is)
+install_nodejs() {
+    if command -v node >/dev/null 2>&1 && [ "$(node -v | grep v18)" ]; then
+        log "Node.js 18 already installed"
+        return
+    fi
+    log "Installing Node.js 18 LTS..."
+    if [ "$OS_TYPE" = "Linux" ]; then
+        curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+        sudo apt update
+        sudo apt install -y nodejs
+    elif [ "$OS_TYPE" = "macOS" ]; then
+        brew install node@18
+        brew link node@18
+    elif [ "$OS_TYPE" = "Windows" ]; then
+        winget install -e --id OpenJS.NodeJS.LTS
+        log "Node.js installed. Ensure it's in PATH (restart terminal if needed)."
+    fi
+    # Verify installation
+    if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+        log "Node.js $(node -v) and npm $(npm -v) installed successfully"
+    else
+        log "ERROR: Node.js installation failed"
+        exit 1
+    fi
+}
+
+main() {
+    log "=== Starting Node.js Installation ==="
+    
+    install_nodejs
+    
+    log "✓ Node.js installation completed successfully"
+    
+    # Chain to next script - this REPLACES the current process
+    chain_to_script "setup_auth.sh" "--debug=$DEBUG"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== scripts\setup_auth.sh =====   & type "scripts\setup_auth.sh"   & echo.   & echo.) 
+===== scripts\setup_auth.sh ===== 
+#!/bin/bash
+
+# setup_auth.sh: Setup admin user with 2FA - Remote Chaining Version
+# This script is downloaded and executed by install_nodejs.sh
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="setup_auth.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug=*) DEBUG=${1#*=}; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Navigate to installation directory
+cd "$INSTALL_DIR"
+log "Working directory: $(pwd)"
+
+# Universal script downloader
+download_script() {
+    local script_name="$1"
+    local url="$SCRIPT_BASE_URL/scripts/$script_name"
+    
+    log "Downloading next script: $script_name"
+    
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL -o "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    else
+        log "ERROR: Neither curl nor wget available"
+        exit 1
+    fi
+    
+    chmod +x "$script_name"
+    log "✓ Downloaded and made executable: $script_name"
+}
+
+# Verify script integrity
+verify_script() {
+    local script_name="$1"
+    if [ ! -s "$script_name" ]; then
+        log "ERROR: Downloaded script is empty: $script_name"
+        exit 1
+    fi
+    if ! head -n 1 "$script_name" | grep -q "bash"; then
+        log "ERROR: Downloaded file doesn't appear to be a bash script: $script_name"
+        exit 1
+    fi
+}
+
+# Chain to next script
+chain_to_script() {
+    local next_script="$1"
+    local args="${2:-}"
+    
+    download_script "$next_script"
+    verify_script "$next_script"
+    
+    log "Chaining to $next_script..."
+    log "=== TRANSITIONING TO $next_script ==="
+    
+    # Execute the next script with same arguments and environment
+    exec "./$next_script" --base-url="$SCRIPT_BASE_URL" ${args}
+}
+
+# Check prerequisites (your existing code)
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep mongo
+check_dep node
+check_dep npm
+
+# Generate random secrets (your existing function - keep as is)
+generate_secrets() {
+    log "Generating session and encryption secrets..."
+    SESSION_SECRET=$(openssl rand -hex 32)
+    ENCRYPTION_KEY=$(openssl rand -hex 32)
+    echo "SESSION_SECRET=$SESSION_SECRET" > .env
+    echo "ENCRYPTION_KEY=$ENCRYPTION_KEY" >> .env
+    echo "MONGODB_URI=mongodb://localhost:27017/exploit_forge" >> .env
+    echo "DB_NAME=exploit_forge" >> .env
+    echo "PORT=3000" >> .env
+    echo "MONGO_POOL_SIZE=10" >> .env
+}
+
+# Setup admin user (your existing function - keep as is)
+setup_user() {
+    log "Setting up admin user..."
+    read -p "Enter admin username: " USERNAME
+    read -s -p "Enter admin password: " PASSWORD
+    echo
+    if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+        log "ERROR: Username and password are required"
+        exit 1
+    fi
+
+    # Install required npm packages if not present
+    if ! npm list speakeasy bcrypt mongodb >/dev/null 2>&1; then
+        log "Installing required npm packages..."
+        npm install speakeasy bcrypt mongodb
+    fi
+
+    # Generate TOTP secret
+    TOTP_SECRET=$(node -e "console.log(require('speakeasy').generateSecret({length: 20}).base32)")
+    node <<EOF
+const bcrypt = require('bcrypt');
+const crypto = require('crypto');
+const { MongoClient } = require('mongodb');
+
+async function setup() {
+    const client = new MongoClient('mongodb://localhost:27017');
+    try {
+        await client.connect();
+        const db = client.db('exploit_forge');
+        const existingUser = await db.collection('users').findOne({ username: '$USERNAME' });
+        if (existingUser) {
+            console.log('ERROR: Username already exists');
+            process.exit(1);
+        }
+        const hashedPassword = await bcrypt.hash('$PASSWORD', 10);
+        const keyBuffer = Buffer.from('$ENCRYPTION_KEY', 'hex');
+        const iv = crypto.randomBytes(16);
+        const cipher = crypto.createCipheriv('aes-256-gcm', keyBuffer, iv);
+        let encrypted = cipher.update('$TOTP_SECRET', 'utf8', 'hex');
+        encrypted += cipher.final('hex');
+        const tag = cipher.getAuthTag();
+        await db.collection('users').insertOne({
+            username: '$USERNAME',
+            password: hashedPassword,
+            role: 'admin',
+            teamId: null,
+            twofa_enabled: true,
+            otp_secret: { iv: iv.toString('hex'), content: encrypted, tag: tag.toString('hex') },
+            createdAt: new Date()
+        });
+        console.log('Admin user created successfully');
+        console.log('TOTP Secret (save this): $TOTP_SECRET');
+    } catch (e) {
+        console.error('ERROR: Failed to setup user:', e.message);
+        process.exit(1);
+    } finally {
+        await client.close();
+    }
+}
+setup();
+EOF
+    if [ $? -eq 0 ]; then
+        log "Admin user setup complete. Save the TOTP secret displayed above."
+    else
+        log "ERROR: User setup failed"
+        exit 1
+    fi
+}
+
+main() {
+    log "=== Starting Authentication Setup ==="
+    
+    # Check if MongoDB is running
+    if ! mongo --port 27017 --eval 'db.runCommand({ ping: 1 })' >/dev/null 2>&1; then
+        log "ERROR: MongoDB is not running. Please start MongoDB first."
+        exit 1
+    fi
+    
+    generate_secrets
+    setup_user
+    
+    log "✓ Authentication setup completed successfully"
+    
+    # Chain to next script - this REPLACES the current process
+    chain_to_script "download_forgephish.sh" "--debug=$DEBUG"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== scripts\setup_exploit_forge.sh =====   & type "scripts\setup_exploit_forge.sh"   & echo.   & echo.) 
+===== scripts\setup_exploit_forge.sh ===== 
+#!/bin/bash
+
+# setup_exploit_forge.sh: Setup exploit_forge DB - Remote Chaining Version
+# This script is downloaded and executed by install_mongodb.sh
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="setup_exploit_forge.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug=*) DEBUG=${1#*=}; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Navigate to installation directory
+cd "$INSTALL_DIR"
+log "Working directory: $(pwd)"
+
+# Universal script downloader
+download_script() {
+    local script_name="$1"
+    local url="$SCRIPT_BASE_URL/scripts/$script_name"
+    
+    log "Downloading next script: $script_name"
+    
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL -o "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$script_name" "$url"; then
+            log "ERROR: Failed to download $script_name from $url"
+            exit 1
+        fi
+    else
+        log "ERROR: Neither curl nor wget available"
+        exit 1
+    fi
+    
+    chmod +x "$script_name"
+    log "✓ Downloaded and made executable: $script_name"
+}
+
+# Verify script integrity
+verify_script() {
+    local script_name="$1"
+    if [ ! -s "$script_name" ]; then
+        log "ERROR: Downloaded script is empty: $script_name"
+        exit 1
+    fi
+    if ! head -n 1 "$script_name" | grep -q "bash"; then
+        log "ERROR: Downloaded file doesn't appear to be a bash script: $script_name"
+        exit 1
+    fi
+}
+
+# Chain to next script
+chain_to_script() {
+    local next_script="$1"
+    local args="${2:-}"
+    
+    download_script "$next_script"
+    verify_script "$next_script"
+    
+    log "Chaining to $next_script..."
+    log "=== TRANSITIONING TO $next_script ==="
+    
+    # Execute the next script with same arguments and environment
+    exec "./$next_script" --base-url="$SCRIPT_BASE_URL" ${args}
+}
+
+# Check prerequisites
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep mongo
+
+# Setup MongoDB (your existing function - keep as is)
+setup_mongodb() {
+    log "Setting up exploit_forge database..."
+    mongo --port 27017 <<EOF
+use exploit_forge
+
+// Create collections
+db.createCollection("users")
+db.createCollection("teams")
+db.createCollection("campaigns")
+db.createCollection("activeSites")
+db.createCollection("licenses")
+db.createCollection("harvestedCredentials")
+db.createCollection("logs")
+db.createCollection("interactions")
+db.createCollection("exploits")
+db.createCollection("devices")
+db.createCollection("geo")
+db.createCollection("migrations")
+db.createCollection("sessions")
+
+// Create indexes
+db.users.createIndex({ username: 1 }, { unique: true })
+db.users.createIndex({ role: 1 })
+db.users.createIndex({ teamId: 1 })
+db.teams.createIndex({ name: 1 }, { unique: true })
+db.teams.createIndex({ createdBy: 1 })
+db.campaigns.createIndex({ createdBy: 1 })
+db.campaigns.createIndex({ port: 1 })
+db.campaigns.createIndex({ teamId: 1 }, { sparse: true })
+db.activeSites.createIndex({ port: 1 }, { unique: true })
+db.activeSites.createIndex({ campaignId: 1 })
+db.licenses.createIndex({ key: 1 }, { unique: true })
+db.harvestedCredentials.createIndex({ campaignId: 1 })
+db.harvestedCredentials.createIndex({ userId: 1 })
+db.harvestedCredentials.createIndex({ teamId: 1 })
+db.logs.createIndex({ correlationId: 1 })
+db.logs.createIndex({ timestamp: 1 })
+db.logs.createIndex({ userId: 1 })
+db.interactions.createIndex({ teamId: 1 })
+db.interactions.createIndex({ timestamp: 1 })
+db.exploits.createIndex({ campaignId: 1 })
+db.devices.createIndex({ campaignId: 1 })
+db.geo.createIndex({ campaignId: 1 })
+db.migrations.createIndex({ name: 1 }, { unique: true })
+db.sessions.createIndex({ expires: 1 }, { expireAfterSeconds: 0 })
+
+// Validate schema setup
+var collections = db.getCollectionNames()
+if (collections.length < 12) {
+    print("ERROR: Not all collections created")
+    quit(1)
+}
+
+// Validate teamId and campaignId references
+var campaign = db.campaigns.findOne({ teamId: { \$exists: true, \$ne: null } })
+if (campaign && campaign.teamId) {
+    var team = db.teams.findOne({ _id: new ObjectId(campaign.teamId) })
+    if (!team) {
+        print("WARNING: campaign.teamId does not reference valid teams._id")
+    }
+}
+var collectionsToCheck = ["harvestedCredentials", "activeSites", "exploits", "devices", "geo"]
+collectionsToCheck.forEach(function(coll) {
+    var doc = db[coll].findOne({ campaignId: { \$exists: true } })
+    if (doc && doc.campaignId && !db.campaigns.findOne({ _id: new ObjectId(doc.campaignId) })) {
+        print("WARNING: " + coll + ".campaignId does not reference valid campaigns._id")
+    }
+})
+
+// Validate harvestedCredentials.data structure
+var hc = db.harvestedCredentials.findOne({ data: { \$exists: true } })
+if (hc && hc.data) {
+    var expectedFields = ["template", "username", "password", "ip", "userAgent"]
+    var missingFields = expectedFields.filter(function(field) { return !(field in hc.data) })
+    if (missingFields.length > 0) {
+        print("WARNING: harvestedCredentials.data missing fields: " + missingFields.join(", "))
+    }
+}
+
+// Validate connection
+db.runCommand({ ping: 1 })
+EOF
+    if [ $? -eq 0 ]; then
+        log "exploit_forge database setup complete"
+    else
+        log "ERROR: Database setup failed"
+        exit 1
+    fi
+}
+
+main() {
+    log "=== Starting Database Schema Setup ==="
+    
+    setup_mongodb
+    
+    log "✓ Database schema setup completed successfully"
+    
+    # Chain to next script - this REPLACES the current process
+    chain_to_script "install_nodejs.sh" "--debug=$DEBUG"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== scripts\start_forgephish.sh =====   & type "scripts\start_forgephish.sh"   & echo.   & echo.) 
+===== scripts\start_forgephish.sh ===== 
+#!/bin/bash
+
+# start_forgephish.sh: Start ForgePhish server - Remote Chaining Version
+# This script is downloaded and executed by download_forgephish.sh
+
+set -e
+SCRIPT_BASE_URL="https://installationforge.netlify.app"
+LOG_FILE="start_forgephish.log"
+DEBUG=0
+INSTALL_DIR="$HOME/forgephish-install"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"; }
+debug_log() { [ $DEBUG -eq 1 ] && log "DEBUG: $1"; }
+
+# Parse args
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --debug=*) DEBUG=${1#*=}; shift ;;
+        --base-url=*) SCRIPT_BASE_URL="${1#*=}"; shift ;;
+        *) shift ;;
+    esac
+done
+
+# Navigate to installation directory
+cd "$INSTALL_DIR"
+log "Working directory: $(pwd)"
+
+# Check prerequisites
+check_dep() {
+    command -v "$1" >/dev/null 2>&1 || { log "ERROR: $1 is required"; exit 1; }
+}
+check_dep npm
+check_dep node
+check_dep curl
+
+# Install dependencies
+install_deps() {
+    log "Installing npm dependencies..."
+    if npm install; then
+        log "✓ Dependencies installed successfully"
+    else
+        log "ERROR: npm install failed"
+        exit 1
+    fi
+}
+
+# Start server
+start_server() {
+    log "Starting ForgePhish server..."
+    
+    # Try different server entry points
+    local server_started=false
+    local SERVER_PID=""
+    
+    if [ -f "server.js" ]; then
+        node server.js &
+        SERVER_PID=$!
+        server_started=true
+    elif [ -f "app.js" ]; then
+        node app.js &
+        SERVER_PID=$!
+        server_started=true
+    elif [ -f "index.js" ]; then
+        node index.js &
+        SERVER_PID=$!
+        server_started=true
+    elif [ -f "package.json" ]; then
+        # Check for start script in package.json
+        if npm run | grep -q "start"; then
+            npm start &
+            SERVER_PID=$!
+            server_started=true
+        else
+            log "ERROR: No start script found in package.json"
+            exit 1
+        fi
+    else
+        log "ERROR: No recognizable server file found"
+        exit 1
+    fi
+    
+    if [ "$server_started" = true ] && [ -n "$SERVER_PID" ]; then
+        log "Server started with PID: $SERVER_PID"
+        
+        # Wait for server to start
+        sleep 8
+        
+        # Test if server is running
+        if ps -p $SERVER_PID > /dev/null; then
+            log "✓ Server process is running"
+        else
+            log "ERROR: Server process died"
+            exit 1
+        fi
+        
+        # Verify health endpoint
+        log "Testing server health..."
+        if curl -s -f http://localhost:3000/health >/dev/null 2>&1; then
+            log "✓ Health check passed at http://localhost:3000/health"
+        elif curl -s -f http://localhost:3000 >/dev/null 2>&1; then
+            log "✓ Server responding at http://localhost:3000"
+        else
+            log "WARNING: Could not verify server endpoint"
+            log "Server might be running on a different port - check your application"
+        fi
+    else
+        log "ERROR: Failed to start server"
+        exit 1
+    fi
+}
+
+# Clean up installer scripts (keep the application)
+cleanup() {
+    log "Cleaning up installer scripts..."
+    rm -f install_mongodb.sh setup_exploit_forge.sh install_nodejs.sh setup_auth.sh download_forgephish.sh start_forgephish.sh
+    log "✓ Installer scripts cleaned up"
+}
+
+main() {
+    log "=== Starting ForgePhish Server Setup ==="
+    
+    # Verify we're in the cloned repository
+    if [ ! -f "package.json" ]; then
+        log "ERROR: package.json not found - repository might not have cloned properly"
+        exit 1
+    fi
+    
+    install_deps
+    start_server
+    cleanup
+    
+    log "🎉 === FORGEPHISH INSTALLATION COMPLETE ==="
+    log "📍 Access your application: http://localhost:3000"
+    log "🔐 Use the admin credentials you created earlier"
+    log "📁 Application location: $INSTALL_DIR"
+    log "💡 Check logs in: $INSTALL_DIR/*.log files"
+    log "🛑 To stop server: pkill -f 'node.*server' or restart your terminal"
+}
+
+# Only run main if not sourced
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi 
+
+
+C:\Users\aweem\OneDrive\Desktop\side projects\installation>(echo ===== netlify\functions\validate-otp.js =====   & type "netlify\functions\validate-otp.js"   & echo.   & echo.) 
+===== netlify\functions\validate-otp.js ===== 
+const speakeasy = require('speakeasy');
+
+
+
+const TOTP_SECRET = process.env.TOTP_SECRET;
+
+const GITHUB_PAT = process.env.GITHUB_PAT;
+
+exports.handler = async function(event, context) {
+    if (event.httpMethod !== 'POST') {
+        return {
+            statusCode: 405,
+            body: JSON.stringify({ error: 'Method Not Allowed' })
+        };
+    }
+
+    try {
+        const { token } = JSON.parse(event.body);
+        
+        console.log(`Validating OTP: ${token}`);
+        
+        const verified = speakeasy.totp.verify({
+            secret: TOTP_SECRET,
+            encoding: 'base32',
+            token: token,
+            window: 1
+        });
+        
+        if (verified) {
+            console.log('OTP validation successful');
+            return {
+                statusCode: 200,
+                body: JSON.stringify({ 
+                    valid: true,
+                    github_token: GITHUB_PAT 
+                })
+            };
+        } else {
+            console.log('OTP validation failed');
+            return {
+                statusCode: 401,
+                body: JSON.stringify({ 
+                    valid: false,
+                    error: 'Invalid OTP token'
+                })
+            };
+        }
+    } catch (error) {
+        console.error('Server error:', error);
+        return {
+            statusCode: 500,
+            body: JSON.stringify({ error: 'Internal Server Error' })
+        };
+    }
+}; 
+
